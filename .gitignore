@@ -1,0 +1,9 @@
+*.pth
+*.zip
+weights/
+checkpoints/
+data/
+marker_shift/
+dataset
+output/
+label/

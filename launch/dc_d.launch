@@ -1,0 +1,22 @@
+<launch>
+
+    <node pkg="slip_dc" type="robot_publisher.py" name="robot_publisher" output="screen"/>
+    <node pkg="slip_dc" type="uskin_publisher.py" name="uskin_publisher" output="screen"/>
+
+    <node pkg="slip_dc" type="uskin_img_publisher.py" name="uskin_img_publisher" output="screen" />
+
+
+    <node pkg="slip_dc" type="gelsight_publisher.py" name="gelsight_publisher" output="screen">
+        <param name="cam_port" value="10"/>
+    </node>
+
+    <include file="$(find realsense2_camera)/launch/rs_camera.launch">
+        <arg name="enable_gyro" value="true"/>
+        <arg name="enable_accel" value="true"/>
+        <arg name="unite_imu_method" value="linear_interpolation"/>
+    </include>
+
+    <include file="$(find aruco_ros)/launch/single.launch"/>
+    <node pkg="slip_dc" type="syn_publisher.py" name="syn_publisher" output="screen"/>
+
+</launch>
